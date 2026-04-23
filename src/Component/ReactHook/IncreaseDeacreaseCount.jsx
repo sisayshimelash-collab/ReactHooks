@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-
+import "./style.css";
 function IncreaseDecreaseCount() {
 
   const [count, setCount] = useState(0);
@@ -10,10 +10,12 @@ function IncreaseDecreaseCount() {
 
   
   const decrease = () => {
-    setCount((prev) => {
-      if(prev <=0) return 0
-      else return  prev - 1;
-    });
+    setCount((prev) => prev - 1);
+      // prev - 1;
+      // if(prev <=0) return 0
+      // else return  prev - 1;
+    // },
+    // );
   };
 
 
@@ -24,9 +26,17 @@ function IncreaseDecreaseCount() {
   return (
     <div>
       <h2>Count: {count}</h2>
-      <button onClick={increase}>Increase</button>
-      <button onClick={decrease}>Decrease</button>
-      <button onClick={reset}>Reset</button>
+      <div className="wrapper">
+        <button className="CountBtn" onClick={increase}>
+          Increase
+        </button>
+        <button className="CountBtn" onClick={decrease}>
+          Decrease
+        </button>
+        <button className="CountBtn" onClick={reset}>
+          Reset
+        </button>
+      </div>
     </div>
   );
 }

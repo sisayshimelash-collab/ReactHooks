@@ -1,4 +1,5 @@
 import  { useState, useEffect } from "react";
+import "./style.css";
 
 function UseEffectForTitle() {
   const [count, setCount] = useState(0);
@@ -18,8 +19,10 @@ function UseEffectForTitle() {
   }, [count]);
 
   return (
-    <div className="CountBtn">
-      <button onClick={increase}>Click Here</button>
+    <div>
+      <button className="CountBtn" onClick={increase}>
+        Click Here
+      </button>
       <h2>Count: {count}</h2>
     </div>
   );
